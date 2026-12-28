@@ -181,7 +181,7 @@ h1{margin:0;font-weight:800;font-stretch:112%;font-size:clamp(24px,2.6vw,34px);l
   <div class="acoes"><button class="bt" id="todos">Ligar tudo</button><button class="bt" id="nenhum">Desligar tudo</button><button class="bt" id="copiaT">Copiar os 12</button></div></header>
   <ol id="lista"></ol>
 </aside>
-<div id="fps" hidden style="position:fixed;left:14px;top:14px;z-index:5;font-size:14px;padding:6px 10px;border-radius:6px;background:rgba(29,24,48,.7)">Medindo</div>
+<div id="fps" hidden style="position:fixed;left:14px;top:74px;z-index:5;font-size:14px;padding:6px 10px;border-radius:6px;background:rgba(29,24,48,.7)">Medindo</div>
 <div id="aviso">Montando a pista</div>
 
 <script src="carros.js"></script>
@@ -675,7 +675,7 @@ function desenha(dt){
  for(const c of carros)c.g.updateMatrixWorld();
  vA.copy(eu.farol).applyMatrix4(eu.cp.matrixWorld);U.uHP.value.copy(vA);vB.set(0,-.085,1).normalize().transformDirection(eu.cp.matrixWorld);U.uHD.value.copy(vB);
  carros.forEach((c,i)=>{U.uCars.value[i].set(c.x,c.on?c.z:-9999,Math.sin(c.yaw),Math.cos(c.yaw));U.uCarD.value[i].set(c.d.W*.40,c.d.L*.44)});
- if(on(5)||!sOk){sOk=true; // sombra
+ const sq=modo==="hub"&&sOk&&(U.somb=(U.somb||0)+1)%12!==1;if((on(5)&&!sq)||!sOk){sOk=true; // sombra
   cam.getWorldDirection(vA);vA.y=0;vA.normalize();vB.copy(cam.position).addScaledVector(vA,58);vB.y=0;
   camS.position.copy(vB).addScaledVector(SOL,210);camS.up.set(0,1,0);camS.lookAt(vB);camS.updateMatrixWorld();
   const tx=164/2048;vCc.set(0,0,0).applyMatrix4(camS.matrixWorldInverse);const ox=vCc.x-Math.round(vCc.x/tx)*tx,oy=vCc.y-Math.round(vCc.y/tx)*tx;camS.translateX(ox);camS.translateY(oy);camS.updateMatrixWorld();
@@ -765,7 +765,7 @@ const HB=(()=>{let b=null;const D=texRuido.userData.d,am=(u,v)=>{const x=((Math.
  for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){const x=LAGO.x+i*2,z=LAGO.z+j*2,r=Math.hypot(i,j)*2;if(r>62||Math.abs(gi(La,x,z))<20)continue;let s=0,n=0;for(let a=0;a<12;a++)for(const q of[1.5,4,7]){s+=mc(x+Math.cos(a*.5236)*q,z+Math.sin(a*.5236)*q);n++}s=s/n+r*.0006;if(!b||s<b.s)b={x,z,s}}return b})();
 function irHub(n='hub'){modo='hub';painel=false;$('painel').hidden=true;carros.forEach((c,i)=>mostra(c,!i));ativos=[eu];tudo(1);poeCarro(eu,sel,cfg.pint[CARROS[sel].id]||0);naHub();camI=true;primeiro=true;vaiTela(n);fichas();trilhaLimpa()}
 const trilhaLimpa=()=>carros.forEach(c=>c.rs.forEach(r=>{r.n=0;r.g.setDrawRange(0,0)}));
-const HY=Math.atan2(SOL.x,SOL.z);function naHub(){eu.u.uNeve.value=.45;Object.assign(eu,{x:HB.x,z:HB.z,y:0,yaw:HY-2.45,vx:0,vz:0,vf:0,vl:0,yv:0,vira:-.55,rol:0,inc:0,freio:0,acel:0,pat:0})}
+const HY=Math.atan2(SOL.x,SOL.z);function naHub(){U.somb=0;eu.u.uNeve.value=.45;Object.assign(eu,{x:HB.x,z:HB.z,y:0,yaw:HY-2.45,vx:0,vz:0,vf:0,vl:0,yv:0,vira:-.55,rol:0,inc:0,freio:0,acel:0,pat:0})}
 function termina(){modo='fim';const o=[...ativos].sort((a,b)=>b.prog-a.prog),l=o.indexOf(eu)+1,id=eu.d.id+'.'+cfg.voltas,rec=!recs[id]||crono<recs[id];if(rec){recs[id]=crono;guarda('recs',recs)}
  $('fTit').textContent=ativos.length===1?'Chegou':l===1?'Você venceu':`Você chegou em ${l}º`;$('fSub').textContent=rec?`Seu melhor tempo com o ${eu.d.nome}.`:`Seu melhor com o ${eu.d.nome} é ${fmt(recs[id])}.`;
  $('tab').innerHTML=o.map((c,i)=>`<li class="${c===eu?'eu':''}"><span>${i+1}º</span><span>${c.d.nome}</span><span>${c===eu?fmt(crono):fmt(Math.max(0,crono+(eu.prog-c.prog)/Math.max(18,Math.abs(c.vf))))}</span></li>`).join('');vaiTela('fim')}
@@ -922,7 +922,7 @@ function quadro(n){requestAnimationFrame(quadro);const bruto=(n-ant)/1000;ant=n;
  if(bruto<1){soma+=bruto;cont++}
  if(cont>=45&&n>3500){const ms=soma/cont*1000;$('fps').textContent=`${Math.round(1000/ms)} quadros por segundo, resolução em ${Math.round(ESC*100)}%`;soma=cont=0;
   if(testou){testou=false;if(ms>antes*.94){ESC=ESCa;AMOS=AMa;tamanho();primeiro=true;trava2=8}}
-  else if(trava2>0)trava2--;else if(ms>25&&(AMOS||ESC>.6)){antes=ms;ESCa=ESC;AMa=AMOS;if(AMOS)AMOS=0;else ESC=Math.max(.6,ESC*.87);tamanho();primeiro=true;testou=true}}}
+  else if(trava2>0)trava2--;else if(ms>25&&(AMOS||ESC>.6)){antes=ms;ESCa=ESC;AMa=AMOS;if(AMOS)AMOS=0;else ESC=Math.max(.6,ESC*(ms>32?.78:.87));tamanho();primeiro=true;testou=true}}}
 if(TESTE)window.J={T,R,passo,desenha,liga,tudo,comeca,grade,carros,eu,cam,U,GATE,LEN,LAGO,tecla,hud,abre,poe,at,cfg,ve,irHub,abreGar,mini,fila,modelo,poeCarro,fisica,piloto,DIN,CARROS,termina,vaiTela,get modo(){return modo},set modo(v){modo=v},set tomada(v){tomada=v;tTom=0},get proxG(){return proxG},get crono(){return crono},set giraX(v){giraX=v},set sel(v){sel=v},fim:()=>{primeiro=true;camI=true}};
 else requestAnimationFrame(n=>{ant=n;requestAnimationFrame(quadro)});
 </script>
