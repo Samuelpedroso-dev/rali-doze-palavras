@@ -371,8 +371,8 @@ function roda(T, r, tw, est, n, cor) {
 /* ───────── ficha técnica virando condução ───────── */
 function dinamica(d) {
  const m = d.kg + 150, G = 9.81, tra = d.tr === '4' ? 1 : d.tr === 'D' ? .66 : d.motor === 'traseiro' ? .80 : d.motor === 'central' ? .74 : .66;
- const vm = d.vmax / 3.75, pw = d.cv * 735.5 * .80 / m, rol = .30, arr = Math.max(0, pw / vm - rol) / (vm * vm);
- const f = { m, vm, pw, rol, arr, trac: d.mu * G * 1.42 * tra, lat: d.mu * 21.5 * Math.pow(1050 / m, .10), aero: d.aero || 0, freio: d.mu * G * 1.95 * Math.pow(1150 / m, .12), resp: 8.2 * Math.pow(1050 / m, .45) * (2.45 / d.wb) * (d.motor === 'central' ? 1.18 : d.nariz ? .78 : 1), giro: 1.72 * (2.45 / d.wb) * (d.nariz ? .90 : 1) * (d.ativo ? 1.07 : 1), lag: d.lag || 0, terra: d.terra ?? 1, mole: d.mole ?? (d.ano < 1980 ? 1.35 : d.ano < 2000 ? 1 : .75), tr: d.tr, motor: d.motor, ativo: d.ativo || 0 };
+ const vm = d.vmax * 1.14 / 3.75, pw = d.cv * 735.5 * 1.18 / m, rol = .30, arr = Math.max(0, pw / vm - rol) / (vm * vm);
+ const f = { m, vm, pw, rol, arr, trac: d.mu * G * 1.80 * tra, lat: d.mu * 27 * Math.pow(1050 / m, .10), aero: d.aero || 0, freio: d.mu * G * 2.4 * Math.pow(1150 / m, .12), resp: 8.2 * Math.pow(1050 / m, .45) * (2.45 / d.wb) * (d.motor === 'central' ? 1.18 : d.nariz ? .78 : 1), giro: 1.72 * (2.45 / d.wb) * (d.nariz ? .90 : 1) * (d.ativo ? 1.07 : 1), lag: d.lag || 0, terra: d.terra ?? 1, mole: d.mole ?? (d.ano < 1980 ? 1.35 : d.ano < 2000 ? 1 : .75), tr: d.tr, motor: d.motor, ativo: d.ativo || 0 };
  f.solta = d.tr === '4' ? 3.7 : d.tr === 'D' ? 4.3 : d.motor === 'central' ? 2.9 : 2.7; return f }
 
 const DIN = C.map(dinamica);
@@ -381,6 +381,6 @@ const acel = f => { let v = 0, t = 0, bo = .35; while (v < 26 && t < 30) { bo +=
 const bruto = DIN.map((f, i) => ({ vel: f.vm, ace: -acel(f), ade: f.lat * (1 + f.aero * .12), agi: f.resp * f.giro, est: (f.tr === '4' ? 3 : f.tr === 'D' ? 2.5 : f.motor === 'dianteiro' ? 1.5 : 1.0) + f.aero * .5 + C[i].wb * .5 + (f.ativo ? .3 : 0) - (f.lag > .6 ? .4 : 0), fre: f.freio, neve: -f.terra * 2 + (f.tr === '4' ? 1 : 0) + C[i].alt * 3 }));
 const NOTAS = C.map((_, i) => { const o = {}; for (const k in bruto[0]) { const v = bruto.map(b => b[k]), a = Math.min(...v), b = Math.max(...v); o[k] = 1.5 + 8.5 * (bruto[i][k] - a) / (b - a) } return o });
 // volta lançada de cada carro com o piloto automático, em segundos
-const VOLTA_REF = [83.92, 87.78, 76.1, 72.43, 75.32, 79.45, 70.72, 69.17, 68.12, 65.82, 65.67, 69.55, 73.28, 72.5, 72.6, 72.72, 72.7, 70.3, 70.32, 71.03, 64.75, 63.75, 74.4, 63.98, 77.18];
+const VOLTA_REF = [73.37, 76.97, 65.35, 62.13, 64.48, 68.57, 60.48, 58.98, 58.3, 56.47, 56.03, 59.4, 62.7, 62.13, 62.07, 62.05, 62.23, 59.97, 60.28, 60.65, 55.12, 54.18, 64.28, 54.22, 66.28];
 window.RALI = { VOLTA_REF, CLASSES, CARROS: C, construir, roda, DIN, NOTAS, tempo100: DIN.map(acel) };
 })();

@@ -1,6 +1,6 @@
 # Rali das doze palavras
 
-**A rally with 25 cars and 6 tracks that turn into a film while you drive.**
+**A 3D rally career in the browser. 30 events, 25 cars to buy and upgrade, 6 tracks from snow to a volcano.**
 
 ### [Play it here → samuelpedroso-dev.github.io/rali-doze-palavras](https://samuelpedroso-dev.github.io/rali-doze-palavras/)
 
@@ -8,8 +8,31 @@
 
 | | |
 |---|---|
-| ![Garage](docs/garagem.jpg) | ![Racing](docs/corrida.jpg) |
-| ![Before, flat shading](docs/antes.jpg) | ![After, the twelve effects on](docs/depois.jpg) |
+| ![Career](docs/carreira.jpg) | ![Drifting](docs/corrida.jpg) |
+| ![Garage and shop](docs/garagem.jpg) | ![Nitro](docs/nitro.jpg) |
+
+## The career
+
+Pick a free starter car and work through six seasons of five events. Stars open the next season and prize money buys the next car.
+
+| Event | Goal |
+|---|---|
+| Race | Beat five rivals |
+| Time trial | Beat three target times |
+| Drift | Score points sideways in one lap |
+| Duel | One rival, one chance |
+| Elimination | The last car leaves every 20 seconds |
+
+Every car has an index from 300 to 950 and every event asks for one. Engine, tires and nitro can be upgraded three times each. Progress is saved in the browser. Free race mode has any track, lap count and grid, with no prize.
+
+## The driving
+
+The car travels in one direction and points in another, and the gap between the two is the slide. The nose chases its slip angle like a spring, so it swings into a corner and swings back on the way out. The body sits on its own springs over the chassis, so it dives under braking, squats on power, leans in corners and lands from jumps.
+
+* **Drift.** Handbrake while steering, or brake hard into a corner. Hold it on the throttle, end it with opposite lock.
+* **Nitro.** Fills by drifting, jumping, passing close and drafting.
+* **Pace notes.** The arrow shows the next corner, graded from 1, a hairpin, to 6, almost flat. It turns orange when you are too fast.
+* **Skills.** Drifts, jumps, near misses and passes chain into a multiplier. A crash loses the chain.
 
 ## The tracks
 
@@ -19,7 +42,7 @@
 |---|---|
 | ![Mata Vermelha](docs/pista-mata.jpg) | ![Mar de Dunas](docs/pista-dunas.jpg) |
 | ![Cânion do Eco](docs/pista-canion.jpg) | ![Costa do Farol](docs/pista-costa.jpg) |
-| ![Caldeira](docs/pista-caldeira.jpg) | ![Lago Branco](docs/corrida.jpg) |
+| ![Caldeira](docs/pista-caldeira.jpg) | ![The twelve effects on](docs/depois.jpg) |
 
 | Track | Surface | Lap | Inner routes |
 |---|---|---|---|
@@ -42,50 +65,52 @@ The cars are invented. Their numbers follow the real range of each rally era.
 
 | Car | Year | Class | Engine | Drive | hp | kg | Lap |
 |---|---|---|---|---|---|---|---|
-| Pulga | 1965 | Classic | front | FWD | 92 | 650 | 1:23.92 |
-| Bolha | 1963 | Classic | front | FWD | 80 | 790 | 1:27.78 |
-| Andorinha | 1971 | Classic | rear | RWD | 172 | 700 | 1:16.10 |
-| Lâmina | 1974 | Classic | mid | RWD | 280 | 890 | 1:12.43 |
-| Caixote | 1977 | Classic | front | RWD | 250 | 1040 | 1:15.32 |
-| Calango | 1972 | Raid | rear | RWD | 135 | 640 | 1:19.45 |
-| Flecha | 1983 | Group B | mid | RWD | 325 | 960 | 1:10.72 |
-| Nevasca | 1985 | Group B | front | AWD | 510 | 1090 | 1:09.17 |
-| Marimbondo | 1985 | Group B | mid | AWD | 450 | 910 | 1:08.12 |
-| Trovão | 1986 | Group B | mid | AWD | 500 | 890 | 1:05.82 |
-| Cupim | 1986 | Group B | mid | AWD | 410 | 1000 | 1:05.67 |
-| Cascavel | 1986 | Group B | mid | AWD | 450 | 1050 | 1:09.55 |
-| Tamanduá | 1982 | Group B | mid | RWD | 300 | 910 | 1:13.28 |
-| Caburé | 1984 | Group B | rear | RWD | 285 | 980 | 1:12.50 |
-| Fortaleza | 1991 | Group A | front | AWD | 300 | 1120 | 1:12.60 |
-| Aurora | 1994 | Group A | front | AWD | 320 | 1230 | 1:12.72 |
-| Relâmpago | 1996 | Group A | front | AWD | 295 | 1230 | 1:12.70 |
-| Albatroz | 1994 | Group A | front | AWD | 305 | 1200 | 1:10.30 |
-| Grilo | 1997 | Group A | front | FWD | 285 | 960 | 1:10.32 |
-| Vértice | 2003 | Modern | front | AWD | 320 | 1230 | 1:11.03 |
-| Falcão | 2017 | Modern | front | AWD | 380 | 1190 | 1:04.75 |
-| Íon | 2022 | Modern | front | AWD | 500 | 1260 | 1:03.75 |
-| Broto | 2021 | Modern | front | FWD | 212 | 1080 | 1:14.40 |
-| Quilowatt | 2023 | Modern | electric | AWD | 680 | 1400 | 1:03.98 |
-| Mandacaru | 2024 | Raid | mid | AWD | 365 | 2010 | 1:17.18 |
+| Pulga | 1965 | Classic | front | FWD | 92 | 650 | 1:13.37 |
+| Bolha | 1963 | Classic | front | FWD | 80 | 790 | 1:16.97 |
+| Andorinha | 1971 | Classic | rear | RWD | 172 | 700 | 1:05.35 |
+| Lâmina | 1974 | Classic | mid | RWD | 280 | 890 | 1:02.13 |
+| Caixote | 1977 | Classic | front | RWD | 250 | 1040 | 1:04.48 |
+| Calango | 1972 | Raid | rear | RWD | 135 | 640 | 1:08.57 |
+| Flecha | 1983 | Group B | mid | RWD | 325 | 960 | 1:00.48 |
+| Nevasca | 1985 | Group B | front | AWD | 510 | 1090 | 0:58.98 |
+| Marimbondo | 1985 | Group B | mid | AWD | 450 | 910 | 0:58.30 |
+| Trovão | 1986 | Group B | mid | AWD | 500 | 890 | 0:56.47 |
+| Cupim | 1986 | Group B | mid | AWD | 410 | 1000 | 0:56.03 |
+| Cascavel | 1986 | Group B | mid | AWD | 450 | 1050 | 0:59.40 |
+| Tamanduá | 1982 | Group B | mid | RWD | 300 | 910 | 1:02.70 |
+| Caburé | 1984 | Group B | rear | RWD | 285 | 980 | 1:02.13 |
+| Fortaleza | 1991 | Group A | front | AWD | 300 | 1120 | 1:02.07 |
+| Aurora | 1994 | Group A | front | AWD | 320 | 1230 | 1:02.05 |
+| Relâmpago | 1996 | Group A | front | AWD | 295 | 1230 | 1:02.23 |
+| Albatroz | 1994 | Group A | front | AWD | 305 | 1200 | 0:59.97 |
+| Grilo | 1997 | Group A | front | FWD | 285 | 960 | 1:00.28 |
+| Vértice | 2003 | Modern | front | AWD | 320 | 1230 | 1:00.65 |
+| Falcão | 2017 | Modern | front | AWD | 380 | 1190 | 0:55.12 |
+| Íon | 2022 | Modern | front | AWD | 500 | 1260 | 0:54.18 |
+| Broto | 2021 | Modern | front | FWD | 212 | 1080 | 1:04.28 |
+| Quilowatt | 2023 | Modern | electric | AWD | 680 | 1400 | 0:54.22 |
+| Mandacaru | 2024 | Raid | mid | AWD | 365 | 2010 | 1:06.28 |
 
 Lap is a flying lap on Lago Branco by the autopilot, which is also how the game picks rivals of the same pace.
 
-## The race
-
-Choose track, laps, rivals, difficulty and grid in the service park. On the first lap the world changes at every gate, spreading out from the car. From the second lap on you drive the finished picture. The interface is in Portuguese.
+## Controls
 
 | Key | Action |
 |---|---|
 | Arrows or WASD | Drive |
 | Space | Handbrake |
+| Shift | Nitro |
+| V | Camera, far, close or hood |
+| R | Back to the middle of the road |
+| Esc | Pause |
 | C, held | See the road without effects |
-| E | Effects panel, with a prompt for each effect |
 | F | Show frame rate |
-| Esc | Back to the service park |
 
-There are touch controls on phones.
+The interface is in Portuguese. There are touch controls on phones.
 
 ## The twelve effects
+
+In a free race with effects on the gates, the first lap starts flat and each gate turns one of these on. The effects panel has a prompt for each.
 
 1. **Procedural noise.** Tileable fbm turns the flat floor into snow, mud, sand or ash, and lets it settle on the cars.
 2. **Normal map.** Ground grain, ruts and tire tread that sinks into the ground.
@@ -102,7 +127,7 @@ There are touch controls on phones.
 
 ## How it is made
 
-* **Code only.** Track, terrain, trees, cars, sky and engine sound are generated in the browser. There are no models, textures or audio files.
+* **Code only.** Track, terrain, trees, cars, sky and engine sound are generated in the browser. There are no 3D models, textures or audio files. The event photos were taken inside the game.
 * **Cars.** `carros.js` holds the catalog and the builder. A car is one entry of numbers, turned into a lofted body, cabin, glass, arches, lights, wings and wheels.
 * **Tracks.** `pistas.js` holds the six tracks. Each one is a list of points plus its relief, sky, surface colors, plants and inner routes.
 * **Game.** `index.html` holds the terrain builder, shaders, physics and interface, on top of three.js 0.170.
