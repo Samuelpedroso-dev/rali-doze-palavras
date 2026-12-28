@@ -1,6 +1,6 @@
 # Rali das doze palavras
 
-**A snow rally with 25 cars and a track that turns into a film while you drive.**
+**A rally with 25 cars and 6 tracks that turn into a film while you drive.**
 
 ### [Play it here → samuelpedroso-dev.github.io/rali-doze-palavras](https://samuelpedroso-dev.github.io/rali-doze-palavras/)
 
@@ -10,6 +10,27 @@
 |---|---|
 | ![Garage](docs/garagem.jpg) | ![Racing](docs/corrida.jpg) |
 | ![Before, flat shading](docs/antes.jpg) | ![After, the twelve effects on](docs/depois.jpg) |
+
+## The tracks
+
+![Track selection](docs/pistas.jpg)
+
+| | |
+|---|---|
+| ![Mata Vermelha](docs/pista-mata.jpg) | ![Mar de Dunas](docs/pista-dunas.jpg) |
+| ![Cânion do Eco](docs/pista-canion.jpg) | ![Costa do Farol](docs/pista-costa.jpg) |
+| ![Caldeira](docs/pista-caldeira.jpg) | ![Lago Branco](docs/corrida.jpg) |
+
+| Track | Surface | Lap | Inner routes |
+|---|---|---|---|
+| Lago Branco | Snow and ice | 2.4 km | None, this is where you learn each car |
+| Mata Vermelha | Red mud | 3.9 km | Trilha do Igarapé, Trilha da Anta, Morro do Mirante, Estrada do Barranco |
+| Mar de Dunas | Sand | 3.9 km | Vale Fundo, Crista da Duna, Caminho do Oásis, Rota das Caravanas |
+| Cânion do Eco | Gravel | 4.0 km | Túnel do Eco, Leito do Rio, Garganta |
+| Costa do Farol | Asphalt | 4.1 km | Desvio da Praia, Ruas da Vila, Estrada da Serra |
+| Caldeira | Volcanic ash, at night | 4.3 km | Borda da Cratera, Tubo de Lava, Encosta Norte |
+
+There are 17 inner routes. They are narrower and twistier than the main road, or run on a slower surface, so a shortcut pays off only if you drive it well. Rivals pick their own routes every lap. Mud, sand, gravel, river bed, asphalt, cobblestone and ash each have their own grip, drag, dust and sound, and crests can send the car into the air.
 
 ## The garage
 
@@ -47,11 +68,11 @@ The cars are invented. Their numbers follow the real range of each rally era.
 | Quilowatt | 2023 | Modern | electric | AWD | 680 | 1400 | 1:03.98 |
 | Mandacaru | 2024 | Raid | mid | AWD | 365 | 2010 | 1:17.18 |
 
-Lap is a flying lap by the autopilot, which is also how the game picks rivals of the same pace.
+Lap is a flying lap on Lago Branco by the autopilot, which is also how the game picks rivals of the same pace.
 
 ## The race
 
-Choose laps, rivals, difficulty and grid in the service park. On the first lap the world changes at every gate, spreading out from the car. From the second lap on you drive the finished picture. The interface is in Portuguese.
+Choose track, laps, rivals, difficulty and grid in the service park. On the first lap the world changes at every gate, spreading out from the car. From the second lap on you drive the finished picture. The interface is in Portuguese.
 
 | Key | Action |
 |---|---|
@@ -66,15 +87,15 @@ There are touch controls on phones.
 
 ## The twelve effects
 
-1. **Procedural noise.** Tileable fbm turns the flat floor into snow and lets it settle on the cars and trees.
-2. **Normal map.** Snow grain, ruts and tire tread that sinks into the ground.
+1. **Procedural noise.** Tileable fbm turns the flat floor into snow, mud, sand or ash, and lets it settle on the cars.
+2. **Normal map.** Ground grain, ruts and tire tread that sinks into the ground.
 3. **Roughness map.** Ice, glass, paint, snow and rubber each answer the light in their own way.
 4. **Ambient occlusion.** Screen space, plus soft contact shadows under each car.
-5. **HDRI sky.** A floating point sunset that lights the scene, the fog and the reflections.
+5. **HDRI sky.** A floating point sky for each track that lights the scene, the fog and the reflections.
 6. **Soft shadows.** A 2048 shadow map that follows the car without shimmering.
-7. **Planar reflection.** The frozen lake renders the scene from a mirrored camera.
+7. **Planar reflection.** Ice, lakes and puddles render the scene from a mirrored camera.
 8. **Subsurface scattering.** Light wraps around the snow and glows on the crests.
-9. **Particles.** Driven wheels throw snow, and flurries drift around the camera.
+9. **Particles.** Driven wheels throw snow, mud, sand or ash, and embers or flurries drift around the camera.
 10. **Volumetric light.** Headlight beams and sun shafts.
 11. **Motion blur.** Per pixel, rebuilt from depth, with the cars masked so they stay sharp.
 12. **Color grade.** Filmic curve, violet shadows, amber highlights, bloom, vignette and grain.
@@ -83,7 +104,8 @@ There are touch controls on phones.
 
 * **Code only.** Track, terrain, trees, cars, sky and engine sound are generated in the browser. There are no models, textures or audio files.
 * **Cars.** `carros.js` holds the catalog and the builder. A car is one entry of numbers, turned into a lofted body, cabin, glass, arches, lights, wings and wheels.
-* **Game.** `index.html` holds the track, shaders, physics and interface, on top of three.js 0.170.
+* **Tracks.** `pistas.js` holds the six tracks. Each one is a list of points plus its relief, sky, surface colors, plants and inner routes.
+* **Game.** `index.html` holds the terrain builder, shaders, physics and interface, on top of three.js 0.170.
 * **Performance.** Resolution adapts to the graphics card while it runs, and an edge filter cleans up the result.
 
 ## Run locally
