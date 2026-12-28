@@ -1,6 +1,6 @@
 # Rali das doze palavras
 
-**A 3D rally career in the browser. 30 events, 25 cars to buy and upgrade, 6 tracks from snow to a volcano.**
+**A 3D driving game in the browser. A 30 event rally career, 25 cars to buy and upgrade, 6 tracks from snow to a volcano, and an open world with traffic, weather and a day and night cycle.**
 
 ### [Play it here → samuelpedroso-dev.github.io/rali-doze-palavras](https://samuelpedroso-dev.github.io/rali-doze-palavras/)
 
@@ -10,6 +10,25 @@
 |---|---|
 | ![Career](docs/carreira.jpg) | ![Drifting](docs/corrida.jpg) |
 | ![Garage and shop](docs/garagem.jpg) | ![Nitro](docs/nitro.jpg) |
+
+## The open world
+
+![Baía da Garça at sunset](docs/mundo-ponte.jpg)
+
+| | |
+|---|---|
+| ![Downtown in the rain](docs/mundo-chuva.jpg) | ![Avenida Beira Mar](docs/mundo-orla.jpg) |
+| ![The countryside at dawn](docs/mundo-planalto.jpg) | ![The map](docs/mundo-mapa.jpg) |
+
+A made up region of 6.4 by 6.4 km with 93 km of roads. The sea and the city of Porto Garça are to the south, a port and a cable stayed bridge cross the bay, a mountain range with an old switchback road rises behind it, and a plateau with farms, a reservoir, a small town and a racetrack sits on top.
+
+* **Traffic.** Hatches, sedans, SUVs, pickups, vans, buses and trucks keep to their lanes, stop at the lights, give way and brake for you. There is more of it in town and less at dawn.
+* **Day and night.** One hour goes by every minute. The sun rises over the sea and sets behind the hills, and windows, shops, street lamps and headlights come on at dusk.
+* **Weather.** Clear, cloudy, rain, storm and fog. Roads get wet, puddles reflect the street lamps, grip drops, and everything dries slowly afterwards. Time and weather can also be set from the pause menu.
+* **Things to do.** Eight street races, nine speed cameras, three drift zones and twelve places to find. Everything pays credits into the same career.
+* **Map.** Press M, click any road and follow the blue line.
+
+There are no model or texture files. The terrain, roads, buildings, vehicles and trees are all built by code when you enter.
 
 ## The career
 
@@ -102,7 +121,9 @@ Lap is a flying lap on Lago Branco by the autopilot, which is also how the game 
 | Shift | Nitro |
 | V | Camera, far, close or hood |
 | R | Back to the middle of the road |
-| Esc | Pause |
+| M | Map, in the open world |
+| Enter | Start a street race when you stand on its marker |
+| Esc | Pause, time and weather |
 | C, held | See the road without effects |
 | F | Show frame rate |
 
