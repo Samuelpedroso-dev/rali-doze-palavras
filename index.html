@@ -241,7 +241,7 @@ const angd=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.
 
 let R;
 try{R=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance',preserveDrawingBuffer:TESTE})}
-catch(e){$('aviso').textContent='Este navegador não conseguiu abrir o WebGL 2, que o jogo precisa para desenhar a pista.';throw e}
+catch(e){$('aviso').textContent='O navegador está com a aceleração gráfica desligada, e o jogo precisa dela. No Chrome, ligue em Configurações, Sistema, Usar aceleração gráfica quando disponível, e abra o navegador de novo.';throw e}
 R.autoClear=false;R.setPixelRatio(1);
 R.debug.checkShaderErrors=TESTE;
 
