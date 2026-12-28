@@ -448,8 +448,10 @@ const RU={vn,fbm};
 const gi=(A,x,z)=>{const fx=cl((x-X0)/CEL,0,NX-1.001),fz=cl((z-Z0)/CEL,0,NZ-1.001),c=fx|0,r=fz|0,u=fx-c,v=fz-r,g=r*GW+c;
  const a=A[g],b=A[g+1],d=A[g+GW],e=A[g+GW+1];return u+v<1?a+(b-a)*u+(d-a)*v:e+(d-e)*(1-u)+(b-e)*(1-v)};
 const alt=(x,z)=>gi(Hh,x,z);
+// mesma altura sem as quinas das facetas de 2 m, é nela que o carro anda
+const altS=(x,z)=>{const fx=cl((x-X0)/CEL,1,NX-1.01),fz=cl((z-Z0)/CEL,1,NZ-1.01),c=Math.round(fx),r=Math.round(fz),u=fx-c,v=fz-r,a=.5*(.5-u)*(.5-u),b=.75-u*u,d=.5*(.5+u)*(.5+u),q=k=>{const g=k*GW+c;return Hh[g-1]*a+Hh[g]*b+Hh[g+1]*d};return q(r-1)*.5*(.5-v)*(.5-v)+q(r)*(.75-v*v)+q(r+1)*.5*(.5+v)*(.5+v)};
 
-function preparaPista(){const P=PD,{M,R:Rs}=tracar(T,P);ROTAS=[M,...Rs];LEN=M.len;M.hw=P.hw;M.piso=P.piso;Rs.forEach(r=>{r.hw=r.def.hw;r.piso=r.def.piso});for(const r of ROTAS)r.lim=r.hw*1.86;
+function preparaPista(){const P=PD,{M,R:Rs}=tracar(T,P);ROTAS=[M,...Rs];LEN=M.len;M.hw=P.hw;M.piso=P.piso;Rs.forEach(r=>{r.hw=r.def.hw;r.piso=r.def.piso});for(const r of ROTAS)r.lim=r.hw*1.64;
  const passo=(LEN-(P.gelo?300:340))/11;GATE=FX.map((_,i)=>120+i*passo);
  const lg=at(GATE[6]+75);
  /* altura da estrada: segue o relevo, alisada, com saltos onde a ficha pede */
@@ -478,7 +480,7 @@ function terreno(){const P=PD;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const r of R
  // clareira do parque de apoio
  if(!P.gelo){let b=null;for(const s of[LEN-60,LEN-85,LEN-110,60])for(const l of[-1,1]){const p=at(s),d=P.hw*1.86+25,x=p.x+p.tz*l*d,z=p.z-p.tx*l*d;let m=1e9;for(const r of ROTAS)for(let i=0;i<r.n;i+=4)m=Math.min(m,Math.hypot(r.x[i]-x,r.z[i]-z));if(!b||m>b.m+1)b={m,x,z,y:p.y+.25}}HB={x:b.x,y:b.y,z:b.z}}
  const D=texRuido.userData.d;void D;
- for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const g=r*GW+c,x=X0+c*CEL,z=Z0+r*CEL,a=Math.abs(La[g]),n=fbm(x*.045+50,z*.045+50,3),hill=P.relevo(x,z,RU)+P.sobe,t=ww[g]>0?ss(P.enc[0],P.enc[1],a):1;
+ for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const g=r*GW+c,x=X0+c*CEL,z=Z0+r*CEL,a=Math.abs(La[g]),n=fbm(x*.045+50,z*.045+50,3),hill=P.relevo(x,z,RU)+P.sobe,t=ww[g]>0?ss(P.gelo?P.enc[0]:Math.max(10.4,P.enc[0]),P.enc[1],a):1;
   let y=t<1?mix(wy[g]/ww[g],hill,t):hill;y+=(n-.35)*P.grao*ss(8,14,a)+P.berma*Math.exp(-(((a-9.8)/1.9)**2))*(.55+n)*(y>AY-50?1:0);
   if(P.gelo){const d=Math.hypot(x-LAGO.x,z-LAGO.z)+(n-.5)*46,lk=1-ss(78,104,d);Lk[g]=1-ss(80,92,d);y=mix(y,0,lk)}
   else{const d=Math.hypot(x-LAGO.x,z-LAGO.z)+(n-.5)*14,R0=LAGO.r,fo=ss(7.6,10.4,a);if(d<R0*1.8){y=mix(y,LAGO.y+.75,(1-ss(R0*1.05,R0*1.8,d))*fo);y=mix(y,LAGO.y-2.4,(1-ss(R0*.62,R0*1.04,d))*fo)}
@@ -643,7 +645,9 @@ function malha(){const B=BLO,bo=IDX[0].bo,nm=(B+1)**2+bo.length,H=(a,b)=>Hh[cl(a
   for(let r=0;r<=B;r++)for(let c=0;c<=B;c++)poe(r*(B+1)+c,br+r,bc+c,0);bo.forEach(([r,c],i)=>poe((B+1)**2+i,br+r,bc+c,2.2));
   const at={position:new T.BufferAttribute(P,3),normal:new T.BufferAttribute(N,3),aR:new T.BufferAttribute(A,4),aA:new T.BufferAttribute(O,2)},gs=IDX.map(k=>{const G=new T.BufferGeometry();for(const n in at)G.setAttribute(n,at[n]);G.setIndex(k.i);G.computeBoundingSphere();return G});
   const m=new T.Mesh(gs[0],chaoM);m.matrixAutoUpdate=false;m.userData={gs,x:X0+(bc+B/2)*CEL,z:Z0+(br+B/2)*CEL};chao.add(m)}
- const cx=X0+NX,cz=Z0+NZ,g=new T.RingGeometry(Math.min(NX,NZ)-8,2100,48,3).rotateX(-Math.PI/2).translate(cx,PD.saia-.2,cz),n=g.attributes.position.count;g.setAttribute('aR',new T.BufferAttribute(new Float32Array(n*4).map((_,i)=>i%4==0?60:0),4));g.setAttribute('aA',new T.BufferAttribute(new Float32Array(n*2).map((_,i)=>i%2?0:1),2));
+ const g=(()=>{ // moldura retangular em volta do mapa, sem nunca passar por cima dele
+  const xs=[X0-2100,X0-400,X0,X0+NX,X0+NX*2,X0+NX*2+400,X0+NX*2+2100],zs=[Z0-2100,Z0-400,Z0,Z0+NZ,Z0+NZ*2,Z0+NZ*2+400,Z0+NZ*2+2100],V=[],N=[],I=[];for(const z of zs)for(const x of xs){V.push(x,PD.saia-.03,z);N.push(0,1,0)}
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){if((c===2||c===3)&&(r===2||r===3))continue;const a=r*7+c;I.push(a,a+7,a+1,a+1,a+7,a+8)}const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(V,3));q.setAttribute('normal',new T.Float32BufferAttribute(N,3));q.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(V.length/3*2),2));q.setIndex(I);return q})(),n=g.attributes.position.count;g.setAttribute('aR',new T.BufferAttribute(new Float32Array(n*4).map((_,i)=>i%4==0?60:0),4));g.setAttribute('aA',new T.BufferAttribute(new Float32Array(n*2).map((_,i)=>i%2?0:1),2));
  const m=new T.Mesh(g,chaoM);m.frustumCulled=false;m.matrixAutoUpdate=false;chao.add(m)}
 
 /* ───────── água e lava ───────── */
@@ -1015,14 +1019,16 @@ let vacuo=0,ultL=9,dSeg=0;
 let modo='hub',pausado=false,prova={tp:'corrida',v:2,riv:[],niv:'medio',fx:'tudo',ev:null},saiu=[],elT=0,larga=0,resultado=null,t=0,tc=0,crono=0,volta=1,proxG=0,tomada=0,tTom=0,painel=false,tremor=0,ativos=[eu];
 const tecla={};
 const fmt=s=>`${Math.floor(s/60)}:${(s%60).toFixed(2).padStart(5,'0')}`;
-function poe(c,s,lat){const p=at(s);Object.assign(c,{prog:s,s,lat,alvo:lat,x:p.x+p.tz*lat,z:p.z-p.tx*lat,yaw:Math.atan2(p.tx,p.tz),vx:0,vz:0,vf:0,vl:0,yv:0,bo:0,vira:0,rol:0,inc:0,ix:p.i,rt:0,sl:0,plano:0,troca:0,pat:0,y:0,vy:0,ar:false,decl:0,gy:null,fimT:0});zeraDin(c);c.rs.forEach(r=>{r.n=0;r.g.setDrawRange(0,0)})}
+function poe(c,s,lat){const p=at(s);Object.assign(c,{prog:s,s,lat,alvo:lat,x:p.x+p.tz*lat,z:p.z-p.tx*lat,yaw:Math.atan2(p.tx,p.tz),vx:0,vz:0,vf:0,vl:0,yv:0,bo:0,vira:0,rol:0,inc:0,ix:p.i,rt:0,sl:0,plano:0,troca:0,pat:0,y:0,vy:0,ar:false,decl:0,gy:null,solo:0,voo:0,fimT:0});zeraDin(c);c.rs.forEach(r=>{r.n=0;r.g.setDrawRange(0,0)})}
 function grade(v,n){ativos=carros.slice(0,n+1);carros.forEach((c,i)=>{mostra(c,i<=n);if(i>n)return;const s=(i?9*i-1:0)-10-n*0,l=i%2?2:-2.1;poe(c,s-24,l);if(v){const p=at(s-24);c.vf=v;c.vx=p.tx*v;c.vz=p.tz*v}})}
 const perto=(r,i0,x,z,w)=>{let bi=0,bd=1e9;const n=r.n;for(let k=-w;k<=w;k++){let i=i0+k;if(r.fech)i=(i%n+n)%n;else if(i<0||i>=n)continue;const dx=x-r.x[i],dz=z-r.z[i],d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}const dx=x-r.x[bi],dz=z-r.z[bi];return{i:bi,d:Math.sqrt(bd),lat:dx*r.tz[bi]-dz*r.tx[bi],s:bi*r.ds+dx*r.tx[bi]+dz*r.tz[bi]}};
+// nas pontas a rota interna conta metro por metro como a principal, no meio a diferença é diluída
+const progR=(r,s)=>{const e=Math.min(115,r.len*.3);return s<e?r.s0+Math.max(0,s):s>r.len-e?r.s1-Math.max(0,r.len-s):r.s0+e+(s-e)/(r.len-2*e)*(r.s1-r.s0-2*e)};
 // acha o ponto mais próximo e troca de rota nas bifurcações
 function acha(c){const M=ROTAS[0];let r=ROTAS[c.rt],q=perto(r,c.ix,c.x,c.z,14);const tenta=(j,i,w)=>{const e=perto(ROTAS[j],Math.round(i),c.x,c.z,w);if(e.d<q.d-.7){q=e;r=ROTAS[j];c.rt=j}};
  if(c.rt===0){const s=q.s;for(let j=1;j<ROTAS.length;j++){const R=ROTAS[j];if(s>R.s0-8&&s<R.s0+110)tenta(j,(s-R.s0)/R.ds,26);else if(s>R.s1-110&&s<R.s1+8)tenta(j,(R.len-(R.s1-s))/R.ds,26)}}
  else{const R=r,s=q.s;if(s<110)tenta(0,(R.s0+s)/M.ds,26);else if(s>R.len-110)tenta(0,(R.s1-(R.len-s))/M.ds,26);if(c.rt&&(q.i>=R.n-2||q.i<=0)){q=perto(M,Math.round((q.i?R.s1:R.s0)/M.ds),c.x,c.z,34);r=M;c.rt=0}}
- c.ix=q.i;c.lat=q.lat;c.sl=q.s;const s=c.rt?r.s0+cl(q.s/r.len)*(r.s1-r.s0):q.s;let d=s-(((c.prog%LEN)+LEN)%LEN);if(d>LEN/2)d-=LEN;if(d<-LEN/2)d+=LEN;c.prog+=d}
+ c.ix=q.i;c.lat=q.lat;c.sl=q.s;const s=c.rt?progR(r,q.s):q.s;let d=s-(((c.prog%LEN)+LEN)%LEN);if(d>LEN/2)d-=LEN;if(d<-LEN/2)d+=LEN;c.prog+=d}
 // ponto à frente do carro, seguindo as rotas que ele pretende tomar
 function frente(c,d){if(c.rt){const r=ROTAS[c.rt],s=c.sl+d;return s<r.len?emR(r,s):at(r.s1+s-r.len)}const s=((c.prog%LEN)+LEN)%LEN;let b=0,bq=1e9;for(let j=1;j<ROTAS.length;j++)if(c.plano&(1<<j)){let q=ROTAS[j].s0-s;if(q<-LEN/2)q+=LEN;if(q>=d||q<-105||q>=bq)continue;if(q<-8){const p=emR(ROTAS[j],-q);if(Math.hypot(p.x-c.x,p.z-c.z)>8)continue}b=j;bq=q}if(b){const r=ROTAS[b],e=d-bq;return e<r.len?emR(r,e):at(r.s1+e-r.len)}return at(c.prog+d)}
 const planeja=c=>{c.plano=0;if(c!==eu)for(let j=1;j<ROTAS.length;j++)if(rnd()<.42)c.plano|=1<<j};
@@ -1064,27 +1070,28 @@ function fisica(c,o,dt){const f=c.f,u=c.up||UP0,emp=c.emp||1,RT=ROTAS[c.rt],PS=P
   else{bt=c.vira*(.055+(duro?0:.115))*(t2?1.3+.9*c.pat:t4?1:.62)*cl(vel/15);phiD=c.vira*cap;
    if(c===eu&&cfg.ajuda!==0&&Math.abs(o.st)<.05&&modo==='corrida'){const q=frente(c,4+vel*.30);phiD+=cl(angd(Math.atan2(q.tx,q.tz),phi)*1.4,-.34,.34)*cl(vel/18)}}
   if(ar)phiD=0;
-  const alvoY=phiD+cl(8*(bt-b),-3.6,3.6);c.yv+=(alvoY-c.yv)*Math.min(1,dt*(ar?.5:f.resp*1.12));c.yaw+=c.yv*dt;
+  const alvoY=cl(phiD+cl(8*(bt-b),-3.2,3.2),-3.9,3.9);c.yv+=(alvoY-c.yv)*Math.min(1,dt*(ar?.5:f.resp*1.12));c.yaw+=c.yv*dt;
   const v2=Math.max(0,vel+(F*Math.cos(b)-R-Math.abs(Math.sin(b))*vel*(duro?.26:.17)+grav)*dt),p2=phi+phiD*dt;c.vx=Math.sin(p2)*v2;c.vz=Math.cos(p2)*v2;c.beta=b}
  else{ // manobra, ré e rodada
-  let a=F-Math.sign(vf)*Math.min(R,Math.abs(vf)/dt);if(o.fr&&vf<=1)a=vf>-8?-9:0;vf+=(a+grav)*dt;c.yv+=(c.vira*f.giro*cl(vf/6,-1,1)-c.yv)*Math.min(1,dt*9);if(!ar)c.yaw+=c.yv*dt;vl*=Math.exp(-(ar?.1:4.5)*dt);const s=Math.sin(c.yaw),k=Math.cos(c.yaw);c.vx=s*vf+k*vl;c.vz=k*vf-s*vl;c.dr=0;c.beta=0}
+  let a=F-Math.sign(vf)*Math.min(R,Math.abs(vf)/dt);if(o.fr&&vf<=1)a=vf>-8?-9:0;vf+=(a+grav)*dt;c.yv+=(c.vira*f.giro*(Math.abs(vf)<.4&&!o.ac?0:Math.sign(vf||1)*cl(.25+Math.abs(vf)/6,0,1))-c.yv)*Math.min(1,dt*9);if(!ar)c.yaw+=c.yv*dt;vl*=Math.exp(-(ar?.1:4.5)*dt);const s=Math.sin(c.yaw),k=Math.cos(c.yaw);c.vx=s*vf+k*vl;c.vz=k*vf-s*vl;c.dr=0;c.beta=0}
  const s2=Math.sin(c.yaw),k2=Math.cos(c.yaw),nf=c.vx*s2+c.vz*k2;c.ax+=(cl((Math.hypot(c.vx,c.vz)-vel)/dt/9.8,-2.6,2)-c.ax)*Math.min(1,dt*12);c.ay+=(phiD*vel/9.8-c.ay)*Math.min(1,dt*12);
  c.vf=nf;c.vl=c.vx*k2-c.vz*s2;c.x+=c.vx*dt;c.z+=c.vz*dt;acha(c);c.freio=o.fr||o.mao;c.trava=o.mao;c.acel=o.ac;
  // barranco
- const RQ=ROTAS[c.rt],L=RQ.lim+.1-c.d.W/2;if(Math.abs(c.lat)>L){const i=c.ix,sg=Math.sign(c.lat),nx=-RQ.tz[i]*sg,nz=RQ.tx[i]*sg,e=Math.abs(c.lat)-L;c.x+=nx*e;c.z+=nz*e;const vn=c.vx*nx+c.vz*nz;if(vn<0){const v0=Math.hypot(c.vx,c.vz);c.vx-=nx*vn*1.18;c.vz-=nz*vn*1.18;const v1=Math.hypot(c.vx,c.vz)||1,q=Math.max(1,mix(v1,v0,.42)/v1)*.992;c.vx*=q;c.vz*=q;c.yv*=.5;c.sp.rv+=sg*Math.min(1.6,-vn*.16);if(c===eu&&vn<-3){tremor=Math.min(1,-vn*.07);baque(-vn);c.bateu=1}if(vn<-4)for(let q=0;q<10;q++)solta(c.x-nx*.9,c.y+.4+rnd()*.5,c.z-nz*.9,c.vx*.5+nx*(1+rnd()*3),1+rnd()*3,c.vz*.5+nz*(1+rnd()*3),.3+rnd()*.4,.4)}const al=Math.atan2(RQ.tx[i],RQ.tz[i]);if(c.vf>2)c.yaw+=angd(al,c.yaw)*Math.min(1,dt*7);c.dr=0;c.lat=sg*L}}
-function assenta(c,dt,parado){const s=Math.sin(c.yaw),k=Math.cos(c.yaw),h=(x,z)=>alt(c.x+k*x+s*z,c.z-s*x+k*z),R0=c.mod.rodas,bx=R0[0][0],zf=c.mod.zF,zr=c.mod.zR,ml=c.f.mole,sp=c.sp,av=Math.abs(c.vf);const a=h(bx,zf),b=h(-bx,zf),d=h(bx,zr),e=h(-bx,zr);const y=(a+b+d+e)/4;
+ const RQ=ROTAS[c.rt],L=RQ.lim+.1-c.d.W/2;if(Math.abs(c.lat)>L){const i=c.ix,sg=Math.sign(c.lat),nx=-RQ.tz[i]*sg,nz=RQ.tx[i]*sg,e=Math.min(Math.abs(c.lat)-L,dt*(5+Math.abs(c.vf)*.5));c.x+=nx*e;c.z+=nz*e;const vn=c.vx*nx+c.vz*nz;if(vn<0){const v0=Math.hypot(c.vx,c.vz);c.vx-=nx*vn*1.18;c.vz-=nz*vn*1.18;const v1=Math.hypot(c.vx,c.vz)||1,q=Math.max(1,mix(v1,v0,.42)/v1)*.992;c.vx*=q;c.vz*=q;c.yv*=.5;c.sp.rv+=sg*Math.min(1.6,-vn*.16);if(c===eu&&vn<-3){tremor=Math.min(1,-vn*.07);baque(-vn);c.bateu=1}if(vn<-4)for(let q=0;q<10;q++)solta(c.x-nx*.9,c.y+.4+rnd()*.5,c.z-nz*.9,c.vx*.5+nx*(1+rnd()*3),1+rnd()*3,c.vz*.5+nz*(1+rnd()*3),.3+rnd()*.4,.4)}const al=Math.atan2(RQ.tx[i],RQ.tz[i]),g=angd(al,c.yaw),fora2=Math.sin(c.yaw)*nx+Math.cos(c.yaw)*nz;if(o.ac&&!o.fr&&fora2<.05){const re=Math.abs(g)>2.2;c.yaw+=angd(re?al+Math.PI:al+sg*-.10,c.yaw)*Math.min(1,dt*(c.vf>4?7:3.4));if(Math.abs(c.vf)<6){const q=re?-1:1;c.vx+=RQ.tx[i]*q*7*dt;c.vz+=RQ.tz[i]*q*7*dt}}else if(c.vf>4)c.yaw+=g*Math.min(1,dt*7);c.dr=0;c.lat=sg*(L+Math.max(0,Math.abs(c.lat)-L-e))}}
+function assenta(c,dt,parado){const s=Math.sin(c.yaw),k=Math.cos(c.yaw),h=(x,z)=>altS(c.x+k*x+s*z,c.z-s*x+k*z),R0=c.mod.rodas,bx=R0[0][0],zf=c.mod.zF,zr=c.mod.zR,ml=Math.min(1.12,c.f.mole),sp=c.sp,av=Math.abs(c.vf);const a=h(bx,zf),b=h(-bx,zf),d=h(bx,zr),e=h(-bx,zr);const y=(a+b+d+e)/4;
  {const gv=c.gy===null||dt<1e-4?0:(y-c.gy)/dt;c.gy=y;
-  if(c.ar){c.voo=(c.voo||0)+dt;c.vy-=17*dt;c.y+=c.vy*dt;if(c.y<=y){const q=gv-c.vy;c.ar=false;c.y=y;c.vy=0;sp.hv-=Math.min(2.6,q*.30);sp.pv+=Math.min(.9,q*.09);pousa(c,q);if(c===eu)voou(c.voo);c.voo=0}}
-  else if(!parado&&PD.saltos?.length&&c.vf>17&&c.vy-17*dt>gv+1.9){c.ar=true;c.voo=0;c.y+=c.vy*dt}
-  else{c.y=c.y&&Math.abs(c.y-y)<3?mix(c.y,y,1-Math.exp(-dt*26)):y;c.vy=mix(c.vy||0,cl(gv,-14,14),1-Math.exp(-dt*24))}}
+  if(c.ar){c.voo=(c.voo||0)+dt;c.vy-=17*dt;c.y+=c.vy*dt;if(c.voo<.22&&c.y<y)c.y=y;else if(c.y<=y){const q=Math.max(0,gv-c.vy);c.ar=false;c.y=y;c.vy=gv;c.solo=0;sp.hv=-Math.min(1.5,q*.20);sp.pv+=Math.min(.5,q*.05);pousa(c,q);if(c===eu)voou(c.voo);c.voo=0}}
+  else{c.solo=(c.solo||0)+dt;c.y=y;const v0=c.vy||0,v1=mix(v0,cl(gv,-14,14),1-Math.exp(-dt*22));c.vy=v1;if(!parado)sp.hv-=cl(v1-v0,-.5,.5)*.30;
+   // só decola quando a trajetória livre passa mesmo por cima do chão à frente, uma crista ou rampa de verdade
+   if(!parado&&PD.saltos?.length&&c.vf>16&&c.solo>.3&&Math.abs(c.lat)<ROTAS[c.rt].hw*1.3){const f=T=>y+v1*T-8.5*T*T-altS(c.x+c.vx*T,c.z+c.vz*T);if(f(.10)>-.01&&f(.24)>.07&&f(.44)>.24){c.ar=true;c.voo=0}}}}
  // o chassi acompanha o chão, a carroceria balança em cima dele
  if(c.ar)c.gi+=(.13-c.gi)*Math.min(1,dt*.9);else{const inc=Math.atan2((d+e-a-b)/2,zf-zr),q=1-Math.exp(-dt*(parado?60:16));c.gi=mix(c.gi,inc,q);c.rl=mix(c.rl,Math.atan2((a+d-b-e)/2,bx*2),q);c.decl=mix(c.decl||0,Math.sin(inc),Math.min(1,dt*8))}
  const rg=parado||c.ar?0:(RUG[ROTAS[c.rt].piso]??.6)*(Math.abs(c.lat)>ROTAS[c.rt].hw?1.5:1)*cl(av/16),B=sp.b;for(let i=0;i<4;i++)B[i]+=((Math.random()-.5)*2.6*rg-B[i])*Math.min(1,dt*24);
  {const w=12.5/Math.sqrt(ml),w2=w*w,z=2*.27*w,ax=parado?0:c.ax,ay=parado?0:c.ay,pt=cl(-ax*.062-.022*c.nt,-.085,.10)*ml,rt=cl(ay*.046+c.beta*.05,-.125,.125)*ml,ht=c.ar?.09*ml:-.012*Math.min(1,av/40);
-  sp.pv+=((pt-sp.p)*w2-z*sp.pv-(B[0]+B[1]-B[2]-B[3])*2.3)*dt;sp.p=cl(sp.p+sp.pv*dt,-.14,.14);sp.rv+=((rt-sp.r)*w2-z*sp.rv+(B[0]-B[1]+B[2]-B[3])*2.6)*dt;sp.r=cl(sp.r+sp.rv*dt,-.18,.18);sp.hv+=((ht-sp.h)*w2-z*sp.hv+(B[0]+B[1]+B[2]+B[3])*1.1)*dt;sp.h=cl(sp.h+sp.hv*dt,-.085,.13)}
+  sp.pv+=((pt-sp.p)*w2-z*sp.pv-(B[0]+B[1]-B[2]-B[3])*2.3)*dt;sp.p=cl(sp.p+sp.pv*dt,-.14,.14);sp.rv+=((rt-sp.r)*w2-z*sp.rv+(B[0]-B[1]+B[2]-B[3])*2.6)*dt;sp.r=cl(sp.r+sp.rv*dt,-.18,.18);sp.hv+=((ht-sp.h)*w2-2*.52*w*sp.hv+(B[0]+B[1]+B[2]+B[3])*1.1)*dt;sp.h=cl(sp.h+sp.hv*dt,-.085,.13)}
  c.g.position.set(c.x,c.y-.015,c.z);c.g.rotation.set(c.gi,c.yaw,c.rl,'YXZ');c.cp.rotation.set(sp.p,0,sp.r);c.cp.position.y=sp.h;
  const vr=c.vf+(c.vf>0?c.pat*11:0);c.giro=(c.giro+(c.f.tr==='T'?c.vf:vr)*dt/c.d.r)%6.28318;c.gr=(c.gr+(c.trava?0:c.f.tr==='D'?c.vf:vr)*dt/R0[1][1])%6.28318;
- const est=cl(c.vira*(parado?.55:.36)-c.beta*.85,-.62,.62),res=(a-b-d+e)/4;c.rodas.forEach((r,i)=>{r.rotation.set(i<2?c.giro:c.gr,i<2?est:0,0);r.position.y=R0[i<2?0:1][1]+(c.ar?-.085*ml:cl((i===0||i===3?res:-res)+B[i]*.022,-.07,.09))});
+ const est=cl(c.vira*(parado?.55:.36)-c.beta*.85,-.62,.62),res=(a-b-d+e)/4,mal=c.ar?null:[[bx,zf],[-bx,zf],[bx,zr],[-bx,zr]].map(([x,z],i)=>{const X=c.x+k*x+s*z,Z=c.z-s*x+k*z;return alt(X,Z)-altS(X,Z)});c.rodas.forEach((r,i)=>{r.rotation.set(i<2?c.giro:c.gr,i<2?est:0,0);r.position.y=R0[i<2?0:1][1]+(c.ar?-.085*ml:cl((i===0||i===3?res:-res)+mal[i]+B[i]*.022,-.07,.09))});
  // chamas do escape
  c.fogos.forEach((m,i)=>{const n=c.nt>.05,q=n?c.nt*(.85+Math.random()*.3):c.fogo*(.35+Math.random()*.3);m.visible=!parado&&q>.06;if(m.visible){m.scale.set(n?1:.8,n?1:.8,q*(n?1.25:.6));m.material=n?fogoN:fogoM}});
  c.u.uFreio.value=mix(c.u.uFreio.value,c.freio?1:0,.25);if(parado||c.ar)return;
@@ -1373,7 +1380,7 @@ function quadro(n){requestAnimationFrame(quadro);const bruto=(n-ant)/1000;ant=n;
  if(cont>=45&&n>3500){const ms=soma/cont*1000;$('fps').textContent=`${Math.round(1000/ms)} quadros por segundo, resolução em ${Math.round(ESC*100)}%`;soma=cont=0;
   if(testou){testou=false;if(ms>antes*.94){ESC=ESCa;AMOS=AMa;tamanho();primeiro=true;trava2=8}}
   else if(trava2>0)trava2--;else if(ms>25&&(AMOS||ESC>.6)){antes=ms;ESCa=ESC;AMa=AMOS;if(AMOS)AMOS=0;else ESC=Math.max(.6,ESC*(ms>32?.78:.87));tamanho();primeiro=true;testou=true}}}
-if(TESTE)window.J={PROVAS,TEMPS,car,metas,ipC,ipBase,preco,comecaProva,abreCar,abreInicio,pausa,premio,get prova(){return prova},get pontos(){return pontos},get resultado(){return resultado},set tc(v){tc=v},get tc(){return tc},get ativos(){return ativos},get tela(){return telaAt},volta0,manobra,DIRD:()=>eu,T,R,montaPista,mapas,textosFx,abrePis,carrega,PISTAS,PISOS,planeja,frente,emR,alt,HBf:()=>HB,rotas:()=>ROTAS,get LEN(){return LEN},gi,cena,parque,passo,desenha,liga,tudo,comeca,grade,carros,eu,cam,U,LAGO,tecla,hud,abre,poe,at,cfg,ve,irHub,abreGar,mini,fila,modelo,poeCarro,fisica,piloto,DIN,CARROS,termina,vaiTela,get modo(){return modo},set modo(v){modo=v},set tomada(v){tomada=v;tTom=0},get proxG(){return proxG},get GATE(){return GATE},get crono(){return crono},set giraX(v){giraX=v},set sel(v){sel=v},fim:()=>{primeiro=true;camI=true}};
+if(TESTE)window.J={assenta,acha,PROVAS,TEMPS,car,metas,ipC,ipBase,preco,comecaProva,abreCar,abreInicio,pausa,premio,get prova(){return prova},get pontos(){return pontos},get resultado(){return resultado},set tc(v){tc=v},get tc(){return tc},get ativos(){return ativos},get tela(){return telaAt},volta0,manobra,DIRD:()=>eu,T,R,montaPista,mapas,textosFx,abrePis,carrega,PISTAS,PISOS,planeja,frente,emR,alt,HBf:()=>HB,rotas:()=>ROTAS,get LEN(){return LEN},gi,cena,parque,passo,desenha,liga,tudo,comeca,grade,carros,eu,cam,U,LAGO,tecla,hud,abre,poe,at,cfg,ve,irHub,abreGar,mini,fila,modelo,poeCarro,fisica,piloto,DIN,CARROS,termina,vaiTela,get modo(){return modo},set modo(v){modo=v},set tomada(v){tomada=v;tTom=0},get proxG(){return proxG},get GATE(){return GATE},get crono(){return crono},set giraX(v){giraX=v},set sel(v){sel=v},fim:()=>{primeiro=true;camI=true}};
 else requestAnimationFrame(n=>{ant=n;requestAnimationFrame(quadro)});
 </script>
 </body>
