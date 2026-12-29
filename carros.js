@@ -202,7 +202,15 @@ function construir(T, d) {
  };
  const m4 = new T.Matrix4();
  const geo = (g, col, mt, mx) => { g = g.index ? g.toNonIndexed() : g; if (mx) g.applyMatrix4(mx); const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); Cc.push(...col); M.push(...mt); K.push(0) } };
- const cx = (w, h, l, x, y, z, col = PRETO, mt = PL, rx = 0, ry = 0, rz = 0) => { const g = new T.BoxGeometry(w, h, l); if (rx || ry || rz) g.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz))); geo(g.translate(x, y, z), col, mt) };
+ // caixa de canto arredondado, para a luz correr na quina
+ const caixa = (w, h, l) => { const mn = Math.min(w, h, l); if (mn < .035) return new T.BoxGeometry(w, h, l); const r = Math.min(mn * .30, .035), s = [w / 2, h / 2, l / 2], p = [], n = [], E = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const v = (sg, e) => [0, 1, 2].map(i => sg[i] * (i === e ? s[i] : s[i] - r)), nn = (sg, e) => E[e].map(q => q * sg[e]);
+  const tr = (a, b, c) => { const A = v(...a), B = v(...b), D = v(...c), q = cruz(sub(B, A), sub(D, A)), m = nn(...a).map((k, i) => k + nn(...b)[i] + nn(...c)[i]), o = dot(q, m) > 0 ? [a, b, c] : [a, c, b]; for (const k of o) { p.push(...v(...k)); n.push(...nn(...k)) } };
+  for (let e = 0; e < 3; e++) for (const g of [-1, 1]) { const a = (e + 1) % 3, b = (e + 2) % 3, k = (i, j) => { const q = [0, 0, 0]; q[e] = g; q[a] = i; q[b] = j; return [q, e] }; tr(k(-1, -1), k(1, -1), k(1, 1)); tr(k(-1, -1), k(1, 1), k(-1, 1)); }
+  for (let e = 0; e < 3; e++) for (const i of [-1, 1]) for (const j of [-1, 1]) { const a = (e + 1) % 3, b = (e + 2) % 3, k = (m, f) => { const q = [0, 0, 0]; q[e] = m; q[a] = i; q[b] = j; return [q, f] }; tr(k(-1, a), k(1, a), k(1, b)); tr(k(-1, a), k(1, b), k(-1, b)) }
+  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) tr([[i, j, k], 0], [[i, j, k], 1], [[i, j, k], 2]);
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); return g };
+ const cx = (w, h, l, x, y, z, col = PRETO, mt = PL, rx = 0, ry = 0, rz = 0) => { const g = caixa(w, h, l); if (rx || ry || rz) g.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz))); geo(g.translate(x, y, z), col, mt) };
  const barra = (A, B, w, h, col = PRETO, mt = PL, tubo) => { const a = new T.Vector3(...A), v = new T.Vector3(...B).sub(a), l = v.length(); const g = tubo ? new T.CylinderGeometry(w / 2, w / 2, l, 7).rotateX(Math.PI / 2) : new T.BoxGeometry(w, h, l + .01); const o = new T.Matrix4().lookAt(new T.Vector3(), v, Math.abs(v.y) > l * .98 ? new T.Vector3(0, 0, 1) : new T.Vector3(0, 1, 0)); o.setPosition(a.addScaledVector(v, .5)); geo(g, col, mt, o) };
  const cil = (r, r2, l, x, y, z, col, mt, seg = 18, rx = Math.PI / 2, rz = 0) => geo(new T.CylinderGeometry(r, r2, l, seg).applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, 0, rz))).translate(x, y, z), col, mt);
 
@@ -213,7 +221,7 @@ function construir(T, d) {
  const meia = t => { let w = 1; const f = 1 - t / .27; if (f > 0) w -= d.af * f * f; const r = (t - .74) / .26; if (r > 0) w -= d.ar * r * r; return w0 * w };
  const calo = z => d.flt === 'bolha' ? d.fl * ((d.blf ?? 1) * Math.exp(-Math.pow((z - zF) / (RaF * 1.28), 4)) + Math.exp(-Math.pow((z - zR) / (RaR * 1.28), 4))) : 0;
  const secao = (t, sh = 0) => { const z = Z(t), w = Math.max(.1, meia(t) - sh), yt = topo(t) - sh * .75, yb = fundo(t) + sh * .5, c = Math.min(d.c, (yt - yb) * .45, w * .5), b = calo(z), cr = d.cr ?? .025, tb = .955, ws = w * tb + b * .55;
-  const h = [[0, yt + cr], [w * .55, yt + cr * .75], [ws - c, yt + cr * .1], [ws - c * .29, yt - c * .29], [lerp(ws, w + b, .5), yt - c * 1.05], [w + b, lerp(yt - c, yb, .38)], [w + b, lerp(yt - c, yb, .72)], [w * .94 + b * .8, yb], [0, yb]];
+  const h = [[0, yt + cr], [w * .55, yt + cr * .75], [ws - c * 1.5, yt + cr * .22], ...[0, .2, .4, .6, .8, 1].map(f => { const g = 1 - f, x0 = ws - c, x2 = lerp(ws, w + b, .5); return [g * g * x0 + 2 * f * g * (ws + b * .1) + f * f * x2, g * g * (yt + cr * .1) + 2 * f * g * yt + f * f * (yt - c * 1.05)] }), [w + b, lerp(yt - c, yb, .38)], [w + b, lerp(yt - c, yb, .72)], [w * .94 + b * .8, yb], [0, yb]];
   return h };
  const anel = (h, z) => { const a = h.map(p => V(p[0], p[1], z)); for (let i = h.length - 2; i > 0; i--)a.push(V(-h[i][0], h[i][1], z)); return a };
  const loft = (an, col, mt, k, cr, g) => { const ts = [], n = an[0].length; for (let i = 0; i < an.length - 1; i++)for (let j = 0; j < n; j++) { const a = an[i][j], b = an[i][(j + 1) % n], c = an[i + 1][j], e = an[i + 1][(j + 1) % n]; ts.push([a, c, b], [b, c, e]) }
@@ -222,7 +230,7 @@ function construir(T, d) {
   for (let i = 0; i <= 4; i++) { const f = i / 4 * Math.PI / 2, s = secao(d.nr * (1 - Math.cos(f)) / L, d.nr * (1 - Math.sin(f))); an.push(anel(s, zn - d.nr * (1 - Math.cos(f)))) }
   for (const t of [...ts].sort((a, b) => a - b)) if (t > tn + .004 && t < tr - .004) an.push(anel(secao(t), Z(t)));
   for (let i = 4; i >= 0; i--) { const f = i / 4 * Math.PI / 2; an.push(anel(secao(1 - d.nt * (1 - Math.cos(f)) / L, d.nt * (1 - Math.sin(f))), zt + d.nt * (1 - Math.cos(f)))) }
-  loft(an, BR, PT, 1, .80, 1) }
+  loft(an, BR, PT, 1, .62, 1) }
  // encaixe por raio: eixo 0, 1 ou 2, sentido, e as outras duas coordenadas
  const raio = (eixo, sg, u, v) => { const i1 = (eixo + 1) % 3, i2 = (eixo + 2) % 3; let b = -1e9; for (const t of tris) { const [A, B, D] = t, d1 = (B[i1] - A[i1]) * (D[i2] - A[i2]) - (B[i2] - A[i2]) * (D[i1] - A[i1]); if (Math.abs(d1) < 1e-9) continue; const p = ((u - A[i1]) * (D[i2] - A[i2]) - (v - A[i2]) * (D[i1] - A[i1])) / d1, q = ((B[i1] - A[i1]) * (v - A[i2]) - (B[i2] - A[i2]) * (u - A[i1])) / d1; if (p >= -1e-6 && q >= -1e-6 && p + q <= 1.000001) { const h = (A[eixo] + (B[eixo] - A[eixo]) * p + (D[eixo] - A[eixo]) * q) * sg; if (h > b) b = h } } return b < -1e8 ? null : b * sg };
  const fz = (x, y) => raio(2, 1, x, y) ?? zn, tz = (x, y) => raio(2, -1, x, y) ?? zt, ly = (x, z) => raio(1, 1, z, x) ?? topo(Tt(z)), lx = (y, z) => raio(0, 1, y, z) ?? w0;
@@ -241,7 +249,7 @@ function construir(T, d) {
   const ts = [], ls = nos.map(n => linha(...n)); for (let i = 0; i < ls.length - 1; i++)for (let j = 0; j < 6; j++)ts.push([ls[i][j], ls[i][j + 1], ls[i + 1][j]], [ls[i][j + 1], ls[i + 1][j + 1], ls[i + 1][j]]);
   const zs = [...new Set([...nos.map(n => n[0]), ...Array.from({ length: 13 }, (_, i) => lerp(za, zd, i / 12))])].sort((a, b) => b - a);
   for (let i = 0; i < zs.length - 1; i++) { const z1 = zs[i], z2 = zs[i + 1]; for (const s of [1, -1]) { const p = (z, y) => V(s * xs(y), y, z), a = p(z1, prof(z1) - ch), b = p(z2, prof(z2) - ch), c = V(s * WB, base(z1) - .05, z1), e = V(s * WB, base(z2) - .05, z2); ts.push(s > 0 ? [a, b, c] : [a, c, b], s > 0 ? [b, e, c] : [b, c, e]) } }
-  malha(ts, BR, PT, 0, .82, 1);
+  malha(ts, BR, PT, 0, .66, 1);
   // vidros
   const vidro = (i0, i1, s0, s1, mg) => { const A = nos[i0], B = nos[i1], R = nos[(i0 + i1) / 2], pt = (s, f) => { const z = lerp(A[0], B[0], s), y = prof(z), w = xs(y - ch) - ch - mg; const dz = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dz, dy), nx = -dy / l * Math.sign(-dz), ny = Math.abs(dz) / l; return V(f * w, y + (1 - Math.abs(f)) * .018 + ny * .010, z + (i0 === 0 ? 1 : -1) * Math.abs(dy) / l * .010) }; const g = []; const st = [s0, .5, s1]; for (let a = 0; a < 2; a++)for (const [f, h] of [[-1, 0], [0, 1]]) { const p = pt(st[a], f), q2 = pt(st[a], h), r = pt(st[a + 1], f), u = pt(st[a + 1], h); g.push([p, q2, r], [q2, u, r]) } malha(g, VIDRO, VI, 0, .5) };
   vidro(0, 2, .07, .93, .035); vidro(4, 6, .10, d.cab.vt ?? .82, .05);

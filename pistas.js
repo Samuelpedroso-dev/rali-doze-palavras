@@ -29,7 +29,7 @@ P.push({
  suj: [.80, .84, .90, 1], po: [.50, .47, .62, .92, .95, 1], ar: { q: 1, v: [1.6, -1.6, .6], c: [1.05, .86, .80], br: 0 },
  grade: { s: [.96, .92, 1.08], h: [1.09, 1, .83], ex: .80, raio: [1, .66, .34] },
  serra: { tipo: 'alpes', r: [.16, .16, .22], c: [.74, .77, .85], lim: 120 },
- flora: [{ g: 'pinheiro', n: 1500, d: [14, 60], e: [.62, 1.4] }], neveArv: 1, marcos: '#e8431a'
+ flora: [{ g: 'pinheiro', n: 1500, d: [14, 60], e: [.62, 1.4] }, { g: 'capim', n: 1800, d: [7.6, 19], e: [1.2, 2.5], cor: [.26,.19,.11] }], neveArv: 1, marcos: '#e8431a'
 });
 
 P.push({
@@ -48,7 +48,7 @@ P.push({
  suj: [.30, .10, .04, 1.05], po: [.30, .15, .08, .42, .20, .10], ar: { q: .55, v: [.5, -.35, .4], c: [1.0, 1.05, .85], br: 0 },
  grade: { s: [.90, 1.02, 1.02], h: [1.05, 1.02, .90], ex: .92, raio: [1, .92, .70] },
  serra: { tipo: 'morros', r: [.055, .115, .06], c: [.09, .17, .09], lim: 400 },
- flora: [{ g: 'copa', n: 3000, d: [12.6, 62], e: [.8, 1.6] }, { g: 'palmeira', n: 420, d: [12, 40], e: [.8, 1.4] }, { g: 'arbusto', n: 1700, d: [9.8, 30], e: [.6, 1.7] }], neveArv: 0, marcos: '#f0e3c4',
+ flora: [{ g: 'copa', n: 3000, d: [12.6, 62], e: [.8, 1.6] }, { g: 'palmeira', n: 420, d: [12, 40], e: [.8, 1.4] }, { g: 'arbusto', n: 1700, d: [9.8, 30], e: [.6, 1.7] }, { g: 'capim', n: 16000, d: [7.6, 19], e: [1.2, 2.5], cor: [.085,.18,.035] }], neveArv: 0, marcos: '#f0e3c4',
  lago: { lado: 1, r: 30 }, ag: [.05, .055, .03],
  fx: { 0: 'o chão liso vira barro', 2: 'a poça brilha, a borracha não', 4: 'o sol fura a neblina', 5: 'a copa das árvores desce na estrada', 6: 'o lago vira espelho', 7: 'as folhas acendem por dentro', 8: 'cada roda joga lama' }
 });
@@ -70,7 +70,7 @@ P.push({
  suj: [.66, .45, .25, .9], po: [.60, .46, .32, .86, .66, .44], ar: { q: .8, v: [7.5, -.3, 2.5], c: [1.1, .85, .58], br: 0 },
  grade: { s: [.94, .98, 1.08], h: [1.05, 1, .90], ex: .60, raio: [1, .80, .52] },
  serra: { tipo: 'dunas', r: [.62, .39, .18], c: [.80, .54, .27], lim: 500 },
- flora: [{ g: 'cacto', n: 260, d: [15, 70], e: [.7, 1.4] }, { g: 'arbusto', n: 420, d: [13, 60], e: [.35, .8], cor: [.20, .20, .07] }, { g: 'pedra', n: 190, d: [14, 80], e: [.5, 2.6], cor: [.50, .30, .14] }, { g: 'palmeira', n: 70, d: [13, 30], e: [.8, 1.25], perto: 'lago' }], neveArv: 0, marcos: '#c0392b',
+ flora: [{ g: 'cacto', n: 260, d: [15, 70], e: [.7, 1.4] }, { g: 'arbusto', n: 420, d: [13, 60], e: [.35, .8], cor: [.20, .20, .07] }, { g: 'pedra', n: 190, d: [14, 80], e: [.5, 2.6], cor: [.50, .30, .14] }, { g: 'palmeira', n: 70, d: [13, 30], e: [.8, 1.25], perto: 'lago' }, { g: 'capim', n: 2600, d: [7.6, 19], e: [1.2, 2.5], cor: [.42,.31,.12] }], neveArv: 0, marcos: '#c0392b',
  lago: { lado: -1, r: 26 }, ag: [.02, .12, .12],
  fx: { 0: 'o chão liso vira areia', 2: 'o vidro brilha, a areia não', 3: 'sombra embaixo das pedras', 4: 'o deserto ganha céu', 5: 'a duna faz sombra', 6: 'o oásis vira espelho', 7: 'a crista da duna acende', 8: 'cada roda levanta areia' }
 });
@@ -91,7 +91,7 @@ P.push({
  suj: [.50, .30, .19, .9], po: [.50, .34, .24, .68, .46, .32], ar: { q: .45, v: [2.2, -.2, 1.2], c: [1.1, .8, .55], br: 0 },
  grade: { s: [.94, .95, 1.10], h: [1.08, 1, .87], ex: .72, raio: [1, .74, .44] },
  serra: { tipo: 'mesas', r: [.46, .19, .09], c: [.60, .30, .15], lim: 500 },
- flora: [{ g: 'torre', n: 70, d: [24, 80], e: [.7, 1.8] }, { g: 'pedra', n: 420, d: [11, 50], e: [.4, 2.4], cor: [.42, .17, .075] }, { g: 'arbusto', n: 620, d: [10, 50], e: [.35, .9], cor: [.13, .15, .06] }, { g: 'cacto', n: 110, d: [13, 40], e: [.6, 1.1] }], neveArv: 0, marcos: '#efe9da',
+ flora: [{ g: 'torre', n: 70, d: [24, 80], e: [.7, 1.8] }, { g: 'pedra', n: 420, d: [11, 50], e: [.4, 2.4], cor: [.42, .17, .075] }, { g: 'arbusto', n: 620, d: [10, 50], e: [.35, .9], cor: [.13, .15, .06] }, { g: 'cacto', n: 110, d: [13, 40], e: [.6, 1.1] }, { g: 'capim', n: 3200, d: [7.6, 19], e: [1.2, 2.5], cor: [.36,.24,.09] }], neveArv: 0, marcos: '#efe9da',
  lago: { lado: 1, r: 25 }, ag: [.03, .09, .09],
  fx: { 0: 'o chão liso vira cascalho', 2: 'a água brilha, a pedra não', 3: 'sombra no pé do paredão', 4: 'o sol nasce no cânion', 5: 'o paredão deita na estrada', 6: 'a água vira espelho', 7: 'a pedra acende na borda', 8: 'cada roda levanta poeira' }
 });
@@ -111,7 +111,7 @@ P.push({
  suj: [.42, .36, .27, .35], po: [.52, .50, .46, .74, .70, .62], ar: { q: .3, v: [1.4, .1, .8], c: [1.05, 1.05, 1.0], br: 0 },
  grade: { s: [.92, .98, 1.10], h: [1.05, 1.01, .93], ex: .62, raio: [1, .92, .74] },
  serra: { tipo: 'morros', r: [.16, .19, .13], c: [.36, .33, .24], lim: 170, meia: true },
- flora: [{ g: 'cipreste', n: 620, d: [11, 60], e: [.7, 1.3] }, { g: 'copa', n: 520, d: [12.5, 64], e: [.45, .85], cor: [.13, .17, .07] }, { g: 'arbusto', n: 760, d: [9.6, 46], e: [.4, 1], cor: [.16, .17, .06] }, { g: 'palmeira', n: 150, d: [10.5, 26], e: [.75, 1.15], yMax: 9 }, { g: 'pedra', n: 200, d: [11, 60], e: [.4, 1.8], cor: [.50, .45, .37] }], neveArv: 0, marcos: 'mureta',
+ flora: [{ g: 'cipreste', n: 620, d: [11, 60], e: [.7, 1.3] }, { g: 'copa', n: 520, d: [12.5, 64], e: [.45, .85], cor: [.13, .17, .07] }, { g: 'arbusto', n: 760, d: [9.6, 46], e: [.4, 1], cor: [.16, .17, .06] }, { g: 'palmeira', n: 150, d: [10.5, 26], e: [.75, 1.15], yMax: 9 }, { g: 'pedra', n: 200, d: [11, 60], e: [.4, 1.8], cor: [.50, .45, .37] }, { g: 'capim', n: 15000, d: [7.6, 19], e: [1.2, 2.5], cor: [.21,.23,.075] }], neveArv: 0, marcos: 'mureta',
  lago: { lado: 1, r: 22 }, ag: [.012, .085, .115], farol: [-352, -352],
  fx: { 0: 'o chão liso vira asfalto', 2: 'a pintura brilha, a borracha não', 4: 'o céu abre sobre o mar', 5: 'os ciprestes deitam na estrada', 6: 'o lago vira espelho', 7: 'as folhas acendem por dentro', 8: 'cada roda levanta poeira' }
 });
