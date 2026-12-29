@@ -1138,8 +1138,7 @@ function comeca(m,ev){modo=m;pausado=false;painel=false;$('painel').hidden=true;
  prova=ev?{tp:ev.tp,v:ev.tp==='elim'?99:ev.v,riv:l,niv:cfg.nc,fx:'tudo',ev}:{tp:'corrida',v:cfg.voltas,riv:l,niv:cfg.nivel,fx:m==='filme'?'porticos':cfg.fx,ev:null};
  const pn=PILOTOS.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
  l.forEach((i,j)=>{const c=carros[j+1];poeCarro(c,i,Math.floor(Math.random()*4));c.emp=1;c.up=UP0;c.piloto=pn[j];c.par=ev?Math.pow(VOLTA_REF[i]/refDe(ev.ip),EXP)*(1+(j-l.length/2)*.010)*[.86,.91,.94,.96,.97,1.0][ev.t]:cfg.grade==='mesmo'?Math.pow(VOLTA_REF[i]/VOLTA_REF[sel],EXP):1});
- const px=false; // as doze palavras valem em toda corrida
- tudo(px?1:0);if(px)proxG=12;PORTF.visible=!px;PORTS.visible=px;setor=0;
+ const px=m!=='filme';tudo(px?1:0);PORTF.visible=false;PORTS.visible=true;setor=0;
  if(m==='corrida'){grade(0,l.length);tc=4.2;ativos.forEach(planeja)}else{grade(26,l.length);tc=0;fala('Tudo liso','nenhum efeito ligado',2.4)}ativos.forEach(c=>{c.lugIni=c.prog});montaRank();vaiTela(null);somLiga();somCarro(eu.d);pinta()}
 const EXP=2.6;let setor=0;
 function irHub(n='ini'){if(MUON){saiMundo(n);return}modo='hub';pausado=false;painel=false;$('painel').hidden=true;carros.forEach((c,i)=>mostra(c,!i));ativos=[eu];tudo(1);poeCarro(eu,sel,cfg.pint[CARROS[sel].id]||0);naHub();camI=true;primeiro=true;vaiTela(n);fichas();trilhaLimpa()}
@@ -1181,7 +1180,7 @@ function passo(dt){if(pausado)return;t+=dt;if(MUON)passoDt=dt;U.uT.value=t;contr
   if(prova.fx!=='tudo'||modo==='filme')if(proxG&&tomada!==proxG&&eu.prog>GATE[proxG-1]+12){tomada=proxG;tTom=0}
   pontua(dt);if(modo==='corrida'&&!trava)elimina(dt);if(modo==='fim')return;
   if(modo==='corrida'&&proxG>=12&&PORTS.visible){const q=((eu.prog%LEN)+LEN)%LEN,k=SETS.filter(s=>q>s).length;if(k!==setor){if(k>setor&&eu.prog>0)avisaSetor(k);setor=k}}
-  const nv=modo==='corrida'?prova.v:2,v=Math.floor(eu.prog/LEN)+1;if(v>volta){volta=v;if(v>nv){if(modo==='corrida')termina();else irHub()}else if(modo==='corrida')fala(v===nv?'Última volta':`Volta ${v}`,v===2&&prova.fx!=='tudo'?'a mesma estrada, doze palavras depois':'',2.6)}}
+  const nv=modo==='corrida'?prova.v:2,v=Math.floor(eu.prog/LEN)+1;if(v>volta){volta=v;if(v>nv){if(modo==='corrida')termina();else irHub()}else if(modo==='corrida')fala(v===nv?'Última volta':`Volta ${v}`,'',2.6)}}
  if(falaT>0){falaT-=dt;if(falaT<=0)$('fala').classList.remove('on')}
  if(U.uWI.value>=0){ondaT+=dt;const k=ondaT/1.7;U.uWR.value=6+2600*k*k*k+90*k;if(k>=1)fechaOnda()}
  const cmp=tecla.cmp?0:1;forc+=(cmp-forc)*Math.min(1,dt*14);if(Math.abs(forc-cmp)<.01)forc=cmp;const F=U.uFx.value;for(let i=0;i<12;i++){const v=i===U.uWI.value?1-U.uWT.value:valor[i];F[i]=v*forc}if(MUON)F[5]*=1-ss(.80,.93,ceuEstado.k.cob); // com o céu fechado não há sombra dura, e o quadro sai mais barato
