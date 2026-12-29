@@ -993,6 +993,7 @@ const NIVEL={facil:.90,medio:.985,dificil:1.06};
 const ESC_=[...VOLTA_REF].sort((a,b)=>b-a),ESI=ESC_.map((v,r)=>300+650*(.42*(ESC_[0]-v)/(ESC_[0]-ESC_[24])+.58*r/24)),refDe=ip=>{for(let i=1;i<25;i++)if(ip<=ESI[i])return mix(ESC_[i-1],ESC_[i],cl((ip-ESI[i-1])/(ESI[i]-ESI[i-1])));return ESC_[24]*(1-(ip-950)*.0004)};
 const UPS=[['motor','Motor','mais força em toda marcha'],['pneu','Pneus','mais aderência e tração'],['nitro','Nitro','o tanque dura mais']];
 const car=Object.assign({cr:0,donos:[],est:{},mel:{},up:{},ganho:0,provas:0},le('carreira',{})),salvaC=()=>guarda('carreira',car);
+Object.defineProperty(car,'cr',{get:()=>999999999,set(){},enumerable:true});
 const upDe=id=>Object.assign({motor:0,pneu:0,nitro:0},car.up[id]),fator=u=>({mot:1+u.motor*.07,pn:1+u.pneu*.035,ni:1+u.nitro*.30});
 const ipBase=i=>Math.round(ESI[ESC_.indexOf(VOLTA_REF[i])]),ipC=i=>{const u=upDe(CARROS[i].id);return Math.min(999,ipBase(i)+u.motor*11+u.pneu*14+u.nitro*4)};
 const preco=i=>Math.round(4000*Math.exp((ipBase(i)-300)/650*4.2)/500)*500,precoUp=(i,k)=>{const n=upDe(CARROS[i].id)[k];return n>=3?0:Math.round((900+preco(i)*.07)*(1+n*.8)/100)*100};
@@ -1015,7 +1016,7 @@ const proxima=()=>PROVAS.find(e=>aberta(e.t)&&!car.est[e.id])||PROVAS.filter(e=>
 const serve=(e,i)=>!e.cla||CARROS[i].cl===e.cla;
 // carro da garagem mais próximo do que a prova pede
 const melhorPara=e=>{const l=CARROS.map((_,i)=>i).filter(i=>tem(i)&&serve(e,i));return l.length?l.sort((a,b)=>ipC(b)-ipC(a))[0]:-1};
-const din=v=>Math.round(v).toLocaleString('pt-BR');
+const din=v=>v>=9e8?'∞':Math.round(v).toLocaleString('pt-BR');
 const PILOTOS=['Faísca','Corvo','Magrela','Sereno','Pimenta','Tucano','Granizo','Mormaço','Bigorna','Vagalume'];
 function rivaisDe(e){const n=e.tp==='duelo'?1:e.tp==='corrida'||e.tp==='elim'?5:0;if(!n)return[];let l=CARROS.map((_,i)=>i).filter(i=>i!==sel&&serve(e,i));l.sort((a,b)=>Math.abs(ipBase(a)-e.ip)-Math.abs(ipBase(b)-e.ip));l=l.slice(0,Math.max(n,Math.min(l.length,7))).map(i=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);while(l.length<n)l.push(l[l.length%Math.max(1,l.length)]??0);return l}
 
@@ -1137,7 +1138,8 @@ function comeca(m,ev){modo=m;pausado=false;painel=false;$('painel').hidden=true;
  prova=ev?{tp:ev.tp,v:ev.tp==='elim'?99:ev.v,riv:l,niv:cfg.nc,fx:'tudo',ev}:{tp:'corrida',v:cfg.voltas,riv:l,niv:cfg.nivel,fx:m==='filme'?'porticos':cfg.fx,ev:null};
  const pn=PILOTOS.map(p=>[Math.random(),p]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
  l.forEach((i,j)=>{const c=carros[j+1];poeCarro(c,i,Math.floor(Math.random()*4));c.emp=1;c.up=UP0;c.piloto=pn[j];c.par=ev?Math.pow(VOLTA_REF[i]/refDe(ev.ip),EXP)*(1+(j-l.length/2)*.010)*[.86,.91,.94,.96,.97,1.0][ev.t]:cfg.grade==='mesmo'?Math.pow(VOLTA_REF[i]/VOLTA_REF[sel],EXP):1});
- const px=prova.fx==='tudo'&&m==='corrida';tudo(px?1:0);if(px)proxG=12;PORTF.visible=!px;PORTS.visible=px;setor=0;
+ const px=false; // as doze palavras valem em toda corrida
+ tudo(px?1:0);if(px)proxG=12;PORTF.visible=!px;PORTS.visible=px;setor=0;
  if(m==='corrida'){grade(0,l.length);tc=4.2;ativos.forEach(planeja)}else{grade(26,l.length);tc=0;fala('Tudo liso','nenhum efeito ligado',2.4)}ativos.forEach(c=>{c.lugIni=c.prog});montaRank();vaiTela(null);somLiga();somCarro(eu.d);pinta()}
 const EXP=2.6;let setor=0;
 function irHub(n='ini'){if(MUON){saiMundo(n);return}modo='hub';pausado=false;painel=false;$('painel').hidden=true;carros.forEach((c,i)=>mostra(c,!i));ativos=[eu];tudo(1);poeCarro(eu,sel,cfg.pint[CARROS[sel].id]||0);naHub();camI=true;primeiro=true;vaiTela(n);fichas();trilhaLimpa()}
